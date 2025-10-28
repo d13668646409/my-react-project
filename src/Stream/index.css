@@ -1,0 +1,142 @@
+.stream-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* 控制按钮区域 */
+.stream-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.control-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.control-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.start-btn {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.start-btn:hover:not(:disabled) {
+    background-color: #45a049;
+}
+
+.pause-btn {
+    background-color: #ff9800;
+    color: white;
+}
+
+.pause-btn:hover:not(:disabled) {
+    background-color: #e68a00;
+}
+
+.resume-btn {
+    background-color: #2196F3;
+    color: white;
+}
+
+.resume-btn:hover:not(:disabled) {
+    background-color: #0b7dda;
+}
+
+.stop-btn {
+    background-color: #f44336;
+    color: white;
+}
+
+.stop-btn:hover:not(:disabled) {
+    background-color: #d32f2f;
+}
+
+.auto-scroll-label {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #666;
+}
+
+.status-indicator {
+    margin-left: 16px;
+    font-size: 14px;
+    color: #666;
+    min-width: 120px;
+}
+
+/* 内容显示区域 */
+.stream-content {
+    flex: 1;
+    min-height: 400px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.virtual-list-wrapper {
+    height: 100%;
+    width: 100%;
+}
+
+.stream-line {
+    padding: 0 12px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 14px;
+    line-height: 22px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: #333;
+}
+
+.stream-line:hover {
+    background-color: #f9f9f9;
+}
+
+/* 加载指示器 */
+.loading-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    display: flex;
+    gap: 4px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: #666;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
